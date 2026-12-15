@@ -19,6 +19,23 @@ Giữ kho 7-Zip ngoài thư mục mã nguồn, lưu mật khẩu ở trình qu�
 
 **Hiện trạng và lỗi còn mở.** Bản Rust đã có phân tích, xem trước và tải Facebook/TikTok/Douyin. Backend Python phục vụ TikTok/Douyin. Link rút gọn hết hạn, bài yêu cầu đăng nhập hoặc thay đổi phía nền tảng có thể làm phân tích thất bại. Windows N/Server có thể cần thành phần media. Bước nghiệm thu tiếp theo là thử trên máy Windows thứ hai, chạy phím tắt trên iPhone thật và kiểm thử container Linux. Kiến trúc và kết quả tải thật của từng phiên bản nằm trong các mục bên dưới.
 
+### Kiểm thử từ bản clone GitHub độc lập
+
+Ngày 15/12/2026, clone trực tiếp nhánh main vào thư mục độc lập trên cùng máy Windows. Thư mục clone ban đầu chỉ chứa 46 tệp Git và chưa có binary, venv hoặc khóa. Bộ Rust, FFmpeg, fixture và khóa dịch vụ được lấy từ kho mã hóa.
+
+| Phép thử | Kết quả |
+|---|---|
+| Build Rust bằng script chuẩn | 3 unit test đạt, 2 test có điều kiện được bỏ qua ở lượt mặc định. Build release offline tạo EXE 681.472 byte. |
+| Codec với fixture khôi phục | Chạy riêng test codec đã bị bỏ qua ở lượt mặc định. Remux và transcode cho MP4 H.264/AAC, xuất được ảnh PNG 540 × 960. |
+| Cài Python | Tạo venv mới trên CPython 3.12.16. Tải bộ 27 wheel, cài offline toàn bộ lockfile, `pip check` đạt, 8/8 unit test đạt. |
+| Khởi chạy | Rust service và Python/Uvicorn đều trả `/health` OK và web HTTP 200. Với cùng URL phiên không tồn tại, request thiếu khóa trả 401, request dùng khóa khôi phục qua được xác thực và trả 410. |
+| Tải thật | Bản Rust phân tích, chuẩn bị và tải video public-domain Facebook ID 1360528162824313. Nhận 6.376.877 byte, 1920 × 1080. FFmpeg giải mã ba frame và mẫu tiếng AAC. |
+| Docker | Compose v5.8.1 đọc cấu hình thành công. Không có engine kết nối được để chạy Linux container. |
+
+Bộ wheel ngoại tuyến nằm trong thư mục `wheels-cp312-win64` đi cùng kho riêng. Với Windows x64 và Python 3.12, từ clone mới chạy `py -3.12 -m venv .venv`, sau đó `.\.venv\Scripts\python -m pip install --no-index --find-links "X:\backup\wheels-cp312-win64" -r requirements-windows.lock` (thay đường dẫn), rồi `.\.venv\Scripts\python -m pip check`. Gói wheel có cả công cụ đóng gói bản cũ. Có thể tải lại bằng `python -m pip download --only-binary=:all: -d wheels-cp312-win64 -r requirements-windows.lock` trên máy Windows tương ứng.
+
+Trước khi bỏ máy cũ, chuyển `project-original.7z` và thư mục wheel sang ổ sao lưu độc lập, lưu mật khẩu ở nơi riêng có thể truy cập từ máy mới và chạy lại 7-Zip Test tại đích. Trên exFAT, Git có thể yêu cầu xác nhận quyền sở hữu thư mục. Dùng ổ NTFS cho bản clone mới, hoặc sau khi kiểm đúng đường dẫn, dùng `git -c safe.directory="D:/duong-dan/checkout" status` để cho phép riêng lệnh đó.
+
 **Cập nhật ngày 14/12/2026.** Bản đang phát triển là EXE Rust cho Windows x64 (`dist/PAHANA.exe` sau build), kích thước 681.472 byte. Bản này tải video công khai Facebook, TikTok, Douyin và album ảnh TikTok/Douyin. Docker Linux vẫn chạy backend Python cũ với TikTok và Douyin. Kết quả nghiệm thu theo từng phiên bản nằm phía dưới.
 
 ## Bắt đầu một phiên làm việc

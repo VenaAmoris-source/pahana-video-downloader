@@ -32,3 +32,16 @@ deploy/cloudflared.yml
 *.mkv
 *.webm
 backups/
+
+# Local identity and login files
+.aws/
+.ssh/
+.netrc
+_netrc
+.npmrc
+.pypirc
+id_rsa
+id_ed25519
+*.p8
+cookies.sqlite
+Cookies
