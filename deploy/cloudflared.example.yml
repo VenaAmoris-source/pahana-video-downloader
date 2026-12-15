@@ -1,0 +1,9 @@
+# Connector runs on the Windows host. Replace all three placeholders before use.
+tunnel: YOUR-TUNNEL-UUID
+credentials-file: 'C:\Users\YOUR-USER\.cloudflared\YOUR-TUNNEL-UUID.json'
+ingress:
+  - hostname: pahana.YOUR-DOMAIN.example
+    service: http://127.0.0.1:8787
+    originRequest:
+      httpHostHeader: 127.0.0.1:8787
+  - service: http_status:404

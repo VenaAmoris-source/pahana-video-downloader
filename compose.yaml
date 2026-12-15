@@ -1,0 +1,22 @@
+name: pahana
+services:
+  api:
+    build: .
+    restart: unless-stopped
+    environment:
+      PAHANA_API_KEY: ${PAHANA_API_KEY:?Run scripts/init.ps1 first}
+    ports:
+      - "${PAHANA_BIND:-127.0.0.1}:${PAHANA_PORT:-8787}:8000"
+    read_only: true
+    tmpfs:
+      - /tmp:size=1536m,mode=1777
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 128
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3).read()"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 12s

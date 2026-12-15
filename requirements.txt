@@ -1,0 +1,6 @@
+fastapi==0.166.0
+uvicorn==0.56.0
+yt-dlp==2026.12.6
+urllib3==2.8.0
+certifi==2026.11.20
+pillow==13.0.0

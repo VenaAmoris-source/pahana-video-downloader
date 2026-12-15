@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f5f3ed"><title>Pahana · Tải video</title><link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script></head>
+<body><header><strong class="brand"><span aria-hidden="true">↧</span> Pahana</strong><button id="settings" type="button">Khóa API</button></header>
+<main><section class="entry"><h1>Tải video<span>.</span></h1><p class="lede">Video Facebook, TikTok, Douyin và album ảnh.</p>
+<form id="form"><label for="link">Liên kết hoặc văn bản chia sẻ</label><textarea id="link" rows="3" maxlength="4096" required placeholder="Dán liên kết bài đăng vào đây…"></textarea>
+<label><input type="checkbox" id="hdlookup"> Tìm thêm nguồn HD bằng cách gửi link TikTok tới TikWM</label>
+<button class="primary" type="submit" id="analyze">Phân tích <span aria-hidden="true">↗</span></button></form></section>
+<p id="status" role="status" aria-live="polite"></p><progress id="transfer" aria-label="Tiến trình tải" hidden></progress><section id="result" hidden><p id="platform"></p><h2 id="title"></h2><img id="thumbnail" alt="Ảnh đại diện video" hidden><label for="quality" id="qlabel">Chất lượng</label><select id="quality"></select>
+<div class="buttons"><button id="preview">Xem trước</button><button class="primary" id="save">Tải xuống ↓</button></div><div id="player"></div><div id="saved"></div></section></main>
+<dialog id="config"><form id="keyform"><h2>Khóa API</h2><label for="key">Khóa truy cập máy chủ</label><input id="key" type="password" autocomplete="off" required><div class="buttons"><button type="button" id="cancel">Đóng</button><button class="primary">Áp dụng</button></div></form></dialog></body></html>

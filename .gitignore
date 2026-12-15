@@ -1,0 +1,34 @@
+.venv/
+.tools/
+.env
+__pycache__/
+.pytest_cache/
+*.pyc
+dist/
+native/target/
+
+# Operator configuration and credentials
+.env.*
+!.env.example
+.envrc
+*.pem
+*.key
+*.pfx
+*.p12
+*.har
+*.log
+*cookies*.txt
+*cookies*.json
+credentials*.json
+secrets/
+.cloudflared/
+deploy/cloudflared.yml
+
+# Local backups and media
+*.7z
+*.zip
+*.exe
+*.mp4
+*.mkv
+*.webm
+backups/
